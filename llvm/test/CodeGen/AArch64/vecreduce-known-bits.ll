@@ -13,8 +13,7 @@ define i64 @bitmask_v4i32_zext(<4 x i32> %x) {
 ; CHECK-LE-NEXT:    ldr q1, [x8, :lo12:.LCPI0_0]
 ; CHECK-LE-NEXT:    and v0.16b, v0.16b, v1.16b
 ; CHECK-LE-NEXT:    addv s0, v0.4s
-; CHECK-LE-NEXT:    fmov w8, s0
-; CHECK-LE-NEXT:    and x0, x8, #0xf
+; CHECK-LE-NEXT:    fmov w0, s0
 ; CHECK-LE-NEXT:    ret
 ;
 ; CHECK-BE-LABEL: bitmask_v4i32_zext:
@@ -27,8 +26,7 @@ define i64 @bitmask_v4i32_zext(<4 x i32> %x) {
 ; CHECK-BE-NEXT:    cmlt v0.4s, v0.4s, #0
 ; CHECK-BE-NEXT:    and v0.16b, v0.16b, v1.16b
 ; CHECK-BE-NEXT:    addv s0, v0.4s
-; CHECK-BE-NEXT:    fmov w8, s0
-; CHECK-BE-NEXT:    and x0, x8, #0xf
+; CHECK-BE-NEXT:    fmov w0, s0
 ; CHECK-BE-NEXT:    ret
   %c = icmp slt <4 x i32> %x, zeroinitializer
   %b = bitcast <4 x i1> %c to i4
@@ -44,8 +42,7 @@ define i32 @bitmask_v4i32_zext32(<4 x i32> %x, <4 x i32> %y) {
 ; CHECK-LE-NEXT:    ldr q1, [x8, :lo12:.LCPI1_0]
 ; CHECK-LE-NEXT:    and v0.16b, v0.16b, v1.16b
 ; CHECK-LE-NEXT:    addv s0, v0.4s
-; CHECK-LE-NEXT:    fmov w8, s0
-; CHECK-LE-NEXT:    and w0, w8, #0xf
+; CHECK-LE-NEXT:    fmov w0, s0
 ; CHECK-LE-NEXT:    ret
 ;
 ; CHECK-BE-LABEL: bitmask_v4i32_zext32:
@@ -60,8 +57,7 @@ define i32 @bitmask_v4i32_zext32(<4 x i32> %x, <4 x i32> %y) {
 ; CHECK-BE-NEXT:    ld1 { v1.4s }, [x8]
 ; CHECK-BE-NEXT:    and v0.16b, v0.16b, v1.16b
 ; CHECK-BE-NEXT:    addv s0, v0.4s
-; CHECK-BE-NEXT:    fmov w8, s0
-; CHECK-BE-NEXT:    and w0, w8, #0xf
+; CHECK-BE-NEXT:    fmov w0, s0
 ; CHECK-BE-NEXT:    ret
   %c = icmp eq <4 x i32> %x, %y
   %b = bitcast <4 x i1> %c to i4
@@ -77,8 +73,7 @@ define i64 @bitmask_v2i64_zext(<2 x i64> %x) {
 ; CHECK-LE-NEXT:    ldr q1, [x8, :lo12:.LCPI2_0]
 ; CHECK-LE-NEXT:    and v0.16b, v0.16b, v1.16b
 ; CHECK-LE-NEXT:    addp d0, v0.2d
-; CHECK-LE-NEXT:    fmov x8, d0
-; CHECK-LE-NEXT:    and x0, x8, #0x3
+; CHECK-LE-NEXT:    fmov x0, d0
 ; CHECK-LE-NEXT:    ret
 ;
 ; CHECK-BE-LABEL: bitmask_v2i64_zext:
@@ -90,8 +85,7 @@ define i64 @bitmask_v2i64_zext(<2 x i64> %x) {
 ; CHECK-BE-NEXT:    cmlt v0.2d, v0.2d, #0
 ; CHECK-BE-NEXT:    and v0.16b, v0.16b, v1.16b
 ; CHECK-BE-NEXT:    addp d0, v0.2d
-; CHECK-BE-NEXT:    fmov x8, d0
-; CHECK-BE-NEXT:    and x0, x8, #0x3
+; CHECK-BE-NEXT:    fmov x0, d0
 ; CHECK-BE-NEXT:    ret
   %c = icmp slt <2 x i64> %x, zeroinitializer
   %b = bitcast <2 x i1> %c to i2
@@ -108,8 +102,7 @@ define i64 @bitmask_v2i32_zext(<2 x i32> %x) {
 ; CHECK-LE-NEXT:    fmov d1, x8
 ; CHECK-LE-NEXT:    and v0.8b, v0.8b, v1.8b
 ; CHECK-LE-NEXT:    addp v0.2s, v0.2s, v0.2s
-; CHECK-LE-NEXT:    fmov w8, s0
-; CHECK-LE-NEXT:    and x0, x8, #0x3
+; CHECK-LE-NEXT:    fmov w0, s0
 ; CHECK-LE-NEXT:    ret
 ;
 ; CHECK-BE-LABEL: bitmask_v2i32_zext:
@@ -121,8 +114,7 @@ define i64 @bitmask_v2i32_zext(<2 x i32> %x) {
 ; CHECK-BE-NEXT:    cmlt v0.2s, v0.2s, #0
 ; CHECK-BE-NEXT:    and v0.8b, v0.8b, v1.8b
 ; CHECK-BE-NEXT:    addp v0.2s, v0.2s, v0.2s
-; CHECK-BE-NEXT:    fmov w8, s0
-; CHECK-BE-NEXT:    and x0, x8, #0x3
+; CHECK-BE-NEXT:    fmov w0, s0
 ; CHECK-BE-NEXT:    ret
   %c = icmp slt <2 x i32> %x, zeroinitializer
   %b = bitcast <2 x i1> %c to i2
@@ -199,8 +191,7 @@ define i64 @bitmask_v4f32_zext(<4 x float> %a, <4 x float> %b) {
 ; CHECK-LE-NEXT:    ldr q1, [x8, :lo12:.LCPI6_0]
 ; CHECK-LE-NEXT:    and v0.16b, v0.16b, v1.16b
 ; CHECK-LE-NEXT:    addv s0, v0.4s
-; CHECK-LE-NEXT:    fmov w8, s0
-; CHECK-LE-NEXT:    and x0, x8, #0xf
+; CHECK-LE-NEXT:    fmov w0, s0
 ; CHECK-LE-NEXT:    ret
 ;
 ; CHECK-BE-LABEL: bitmask_v4f32_zext:
@@ -215,8 +206,7 @@ define i64 @bitmask_v4f32_zext(<4 x float> %a, <4 x float> %b) {
 ; CHECK-BE-NEXT:    ld1 { v1.4s }, [x8]
 ; CHECK-BE-NEXT:    and v0.16b, v0.16b, v1.16b
 ; CHECK-BE-NEXT:    addv s0, v0.4s
-; CHECK-BE-NEXT:    fmov w8, s0
-; CHECK-BE-NEXT:    and x0, x8, #0xf
+; CHECK-BE-NEXT:    fmov w0, s0
 ; CHECK-BE-NEXT:    ret
   %c = fcmp olt <4 x float> %a, %b
   %m = bitcast <4 x i1> %c to i4
@@ -238,19 +228,18 @@ define i32 @bitmask_v4i32_combine(<4 x i32> %x, <4 x i32> %y) {
 ; CHECK-LE-NEXT:    addv s1, v1.4s
 ; CHECK-LE-NEXT:    fmov w8, s0
 ; CHECK-LE-NEXT:    fmov w9, s1
-; CHECK-LE-NEXT:    and w0, w8, #0xf
-; CHECK-LE-NEXT:    bfi w0, w9, #4, #4
+; CHECK-LE-NEXT:    orr w0, w8, w9, lsl #4
 ; CHECK-LE-NEXT:    ret
 ;
 ; CHECK-BE-LABEL: bitmask_v4i32_combine:
 ; CHECK-BE:       // %bb.0:
-; CHECK-BE-NEXT:    rev64 v0.4s, v0.4s
 ; CHECK-BE-NEXT:    rev64 v1.4s, v1.4s
+; CHECK-BE-NEXT:    rev64 v0.4s, v0.4s
 ; CHECK-BE-NEXT:    adrp x8, .LCPI7_0
 ; CHECK-BE-NEXT:    add x8, x8, :lo12:.LCPI7_0
 ; CHECK-BE-NEXT:    ld1 { v2.4s }, [x8]
-; CHECK-BE-NEXT:    ext v0.16b, v0.16b, v0.16b, #8
 ; CHECK-BE-NEXT:    ext v1.16b, v1.16b, v1.16b, #8
+; CHECK-BE-NEXT:    ext v0.16b, v0.16b, v0.16b, #8
 ; CHECK-BE-NEXT:    cmlt v0.4s, v0.4s, #0
 ; CHECK-BE-NEXT:    cmlt v1.4s, v1.4s, #0
 ; CHECK-BE-NEXT:    and v0.16b, v0.16b, v2.16b
@@ -259,8 +248,7 @@ define i32 @bitmask_v4i32_combine(<4 x i32> %x, <4 x i32> %y) {
 ; CHECK-BE-NEXT:    addv s1, v1.4s
 ; CHECK-BE-NEXT:    fmov w8, s0
 ; CHECK-BE-NEXT:    fmov w9, s1
-; CHECK-BE-NEXT:    and w0, w8, #0xf
-; CHECK-BE-NEXT:    bfi w0, w9, #4, #4
+; CHECK-BE-NEXT:    orr w0, w8, w9, lsl #4
 ; CHECK-BE-NEXT:    ret
   %c0 = icmp slt <4 x i32> %x, zeroinitializer
   %c1 = icmp slt <4 x i32> %y, zeroinitializer
@@ -284,8 +272,7 @@ define i32 @reduce_or_masked(<4 x i32> %x) {
 ; CHECK-LE-NEXT:    orr v0.8b, v0.8b, v1.8b
 ; CHECK-LE-NEXT:    fmov x8, d0
 ; CHECK-LE-NEXT:    lsr x9, x8, #32
-; CHECK-LE-NEXT:    orr w8, w8, w9
-; CHECK-LE-NEXT:    and w0, w8, #0xf
+; CHECK-LE-NEXT:    orr w0, w8, w9
 ; CHECK-LE-NEXT:    ret
 ;
 ; CHECK-BE-LABEL: reduce_or_masked:
@@ -300,8 +287,7 @@ define i32 @reduce_or_masked(<4 x i32> %x) {
 ; CHECK-BE-NEXT:    fmov x8, d0
 ; CHECK-BE-NEXT:    fmov x9, d0
 ; CHECK-BE-NEXT:    lsr x8, x8, #32
-; CHECK-BE-NEXT:    orr w8, w9, w8
-; CHECK-BE-NEXT:    and w0, w8, #0xf
+; CHECK-BE-NEXT:    orr w0, w9, w8
 ; CHECK-BE-NEXT:    ret
   %a = and <4 x i32> %x, splat (i32 15)
   %r = call i32 @llvm.vector.reduce.or.v4i32(<4 x i32> %a)
@@ -317,8 +303,7 @@ define i32 @reduce_and_setbit(<4 x i32> %x) {
 ; CHECK-LE-NEXT:    and v0.8b, v0.8b, v1.8b
 ; CHECK-LE-NEXT:    fmov x8, d0
 ; CHECK-LE-NEXT:    lsr x9, x8, #32
-; CHECK-LE-NEXT:    and w8, w8, w9
-; CHECK-LE-NEXT:    orr w0, w8, #0x100
+; CHECK-LE-NEXT:    and w0, w8, w9
 ; CHECK-LE-NEXT:    ret
 ;
 ; CHECK-BE-LABEL: reduce_and_setbit:
@@ -332,8 +317,7 @@ define i32 @reduce_and_setbit(<4 x i32> %x) {
 ; CHECK-BE-NEXT:    fmov x8, d0
 ; CHECK-BE-NEXT:    fmov x9, d0
 ; CHECK-BE-NEXT:    lsr x8, x8, #32
-; CHECK-BE-NEXT:    and w8, w9, w8
-; CHECK-BE-NEXT:    orr w0, w8, #0x100
+; CHECK-BE-NEXT:    and w0, w9, w8
 ; CHECK-BE-NEXT:    ret
   %a = or <4 x i32> %x, splat (i32 256)
   %r = call i32 @llvm.vector.reduce.and.v4i32(<4 x i32> %a)
@@ -347,8 +331,7 @@ define i32 @reduce_umax_masked(<4 x i32> %x) {
 ; CHECK-LE-NEXT:    movi v1.2d, #0x0000ff000000ff
 ; CHECK-LE-NEXT:    and v0.16b, v0.16b, v1.16b
 ; CHECK-LE-NEXT:    umaxv s0, v0.4s
-; CHECK-LE-NEXT:    fmov w8, s0
-; CHECK-LE-NEXT:    and w0, w8, #0xff
+; CHECK-LE-NEXT:    fmov w0, s0
 ; CHECK-LE-NEXT:    ret
 ;
 ; CHECK-BE-LABEL: reduce_umax_masked:
@@ -358,8 +341,7 @@ define i32 @reduce_umax_masked(<4 x i32> %x) {
 ; CHECK-BE-NEXT:    ext v0.16b, v0.16b, v0.16b, #8
 ; CHECK-BE-NEXT:    and v0.16b, v0.16b, v1.16b
 ; CHECK-BE-NEXT:    umaxv s0, v0.4s
-; CHECK-BE-NEXT:    fmov w8, s0
-; CHECK-BE-NEXT:    and w0, w8, #0xff
+; CHECK-BE-NEXT:    fmov w0, s0
 ; CHECK-BE-NEXT:    ret
   %a = and <4 x i32> %x, splat (i32 255)
   %r = call i32 @llvm.vector.reduce.umax.v4i32(<4 x i32> %a)
@@ -372,8 +354,7 @@ define i16 @reduce_umin_masked(<8 x i16> %x) {
 ; CHECK-LE:       // %bb.0:
 ; CHECK-LE-NEXT:    ushr v0.8h, v0.8h, #4
 ; CHECK-LE-NEXT:    uminv h0, v0.8h
-; CHECK-LE-NEXT:    fmov w8, s0
-; CHECK-LE-NEXT:    and w0, w8, #0xfff
+; CHECK-LE-NEXT:    fmov w0, s0
 ; CHECK-LE-NEXT:    ret
 ;
 ; CHECK-BE-LABEL: reduce_umin_masked:
@@ -382,8 +363,7 @@ define i16 @reduce_umin_masked(<8 x i16> %x) {
 ; CHECK-BE-NEXT:    ext v0.16b, v0.16b, v0.16b, #8
 ; CHECK-BE-NEXT:    ushr v0.8h, v0.8h, #4
 ; CHECK-BE-NEXT:    uminv h0, v0.8h
-; CHECK-BE-NEXT:    fmov w8, s0
-; CHECK-BE-NEXT:    and w0, w8, #0xfff
+; CHECK-BE-NEXT:    fmov w0, s0
 ; CHECK-BE-NEXT:    ret
   %a = lshr <8 x i16> %x, splat (i16 4)
   %r = call i16 @llvm.vector.reduce.umin.v8i16(<8 x i16> %a)
@@ -400,8 +380,7 @@ define i32 @reduce_xor_masked(<4 x i32> %x) {
 ; CHECK-LE-NEXT:    eor v0.8b, v0.8b, v1.8b
 ; CHECK-LE-NEXT:    fmov x8, d0
 ; CHECK-LE-NEXT:    lsr x9, x8, #32
-; CHECK-LE-NEXT:    eor w8, w8, w9
-; CHECK-LE-NEXT:    and w0, w8, #0xf
+; CHECK-LE-NEXT:    eor w0, w8, w9
 ; CHECK-LE-NEXT:    ret
 ;
 ; CHECK-BE-LABEL: reduce_xor_masked:
@@ -416,8 +395,7 @@ define i32 @reduce_xor_masked(<4 x i32> %x) {
 ; CHECK-BE-NEXT:    fmov x8, d0
 ; CHECK-BE-NEXT:    fmov x9, d0
 ; CHECK-BE-NEXT:    lsr x8, x8, #32
-; CHECK-BE-NEXT:    eor w8, w9, w8
-; CHECK-BE-NEXT:    and w0, w8, #0xf
+; CHECK-BE-NEXT:    eor w0, w9, w8
 ; CHECK-BE-NEXT:    ret
   %a = and <4 x i32> %x, splat (i32 15)
   %r = call i32 @llvm.vector.reduce.xor.v4i32(<4 x i32> %a)
@@ -433,8 +411,7 @@ define i32 @reduce_add_disjoint(<4 x i32> %x) {
 ; CHECK-LE-NEXT:    ldr q1, [x8, :lo12:.LCPI13_0]
 ; CHECK-LE-NEXT:    and v0.16b, v0.16b, v1.16b
 ; CHECK-LE-NEXT:    addv s0, v0.4s
-; CHECK-LE-NEXT:    fmov w8, s0
-; CHECK-LE-NEXT:    and w0, w8, #0xffff
+; CHECK-LE-NEXT:    fmov w0, s0
 ; CHECK-LE-NEXT:    ret
 ;
 ; CHECK-BE-LABEL: reduce_add_disjoint:
@@ -446,8 +423,7 @@ define i32 @reduce_add_disjoint(<4 x i32> %x) {
 ; CHECK-BE-NEXT:    ext v0.16b, v0.16b, v0.16b, #8
 ; CHECK-BE-NEXT:    and v0.16b, v0.16b, v1.16b
 ; CHECK-BE-NEXT:    addv s0, v0.4s
-; CHECK-BE-NEXT:    fmov w8, s0
-; CHECK-BE-NEXT:    and w0, w8, #0xffff
+; CHECK-BE-NEXT:    fmov w0, s0
 ; CHECK-BE-NEXT:    ret
   %a = and <4 x i32> %x, <i32 15, i32 240, i32 3840, i32 61440>
   %r = call i32 @llvm.vector.reduce.add.v4i32(<4 x i32> %a)

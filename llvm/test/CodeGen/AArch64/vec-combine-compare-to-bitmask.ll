@@ -229,8 +229,7 @@ define i8 @convert_to_bitmask2(<2 x i64> %vec) {
 ; CHECK-NEXT:    ldr q1, [x8, :lo12:.LCPI3_0]
 ; CHECK-NEXT:    bic v0.16b, v1.16b, v0.16b
 ; CHECK-NEXT:    addp d0, v0.2d
-; CHECK-NEXT:    fmov w8, s0
-; CHECK-NEXT:    and w0, w8, #0x3
+; CHECK-NEXT:    fmov w0, s0
 ; CHECK-NEXT:    ret
 ;
 ; CHECK-BE-LABEL: convert_to_bitmask2:
@@ -242,8 +241,7 @@ define i8 @convert_to_bitmask2(<2 x i64> %vec) {
 ; CHECK-BE-NEXT:    cmeq v0.2d, v0.2d, #0
 ; CHECK-BE-NEXT:    bic v0.16b, v1.16b, v0.16b
 ; CHECK-BE-NEXT:    addp d0, v0.2d
-; CHECK-BE-NEXT:    fmov w8, s0
-; CHECK-BE-NEXT:    and w0, w8, #0x3
+; CHECK-BE-NEXT:    fmov w0, s0
 ; CHECK-BE-NEXT:    ret
 
 

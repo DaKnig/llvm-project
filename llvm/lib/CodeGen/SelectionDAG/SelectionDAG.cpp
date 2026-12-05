@@ -4338,6 +4338,46 @@ KnownBits SelectionDAG::computeKnownBits(SDValue Op, const APInt &DemandedElts,
     Known = KnownBits::urem(Known, Known2);
     break;
   }
+  case ISD::VECREDUCE_AND:
+  case ISD::VECREDUCE_OR:
+  case ISD::VECREDUCE_XOR:
+  case ISD::VECREDUCE_SMAX:
+  case ISD::VECREDUCE_SMIN:
+  case ISD::VECREDUCE_UMAX:
+  case ISD::VECREDUCE_UMIN: {
+    // The result is one of the lanes or a bitwise combination of them, so a
+    // bit known in every lane is known in the result (XOR keeps only the
+    // known zeros). Only handle results of the element type: a wider result
+    // has unspecified top bits.
+    if (Op.getOperand(0).getScalarValueSizeInBits() != BitWidth)
+      break;
+    Known = computeKnownBits(Op.getOperand(0), Depth + 1);
+    if (Opcode == ISD::VECREDUCE_XOR)
+      Known.One.clearAllBits();
+    break;
+  }
+  case ISD::VECREDUCE_ADD: {
+    // If no two lanes can have a bit in common, the sum is the bitwise OR of
+    // the lanes, e.g. for a bool vector bitmask built with <1, 2, 4, ...>.
+    // As above, only handle results of the element type.
+    SDValue Vec = Op.getOperand(0);
+    EVT VecVT = Vec.getValueType();
+    if (VecVT.isScalableVector() || VecVT.getScalarSizeInBits() != BitWidth ||
+        VecVT.getVectorNumElements() > 16)
+      break;
+    unsigned NumElts = VecVT.getVectorNumElements();
+    KnownBits Sum = KnownBits::makeConstant(APInt::getZero(BitWidth));
+    bool Disjoint = true;
+    for (unsigned I = 0; I != NumElts && Disjoint; ++I) {
+      KnownBits Lane =
+          computeKnownBits(Vec, APInt::getOneBitSet(NumElts, I), Depth + 1);
+      Disjoint = KnownBits::haveNoCommonBitsSet(Sum, Lane);
+      Sum |= Lane;
+    }
+    if (Disjoint)
+      Known = Sum;
+    break;
+  }
   case ISD::EXTRACT_ELEMENT: {
     Known = computeKnownBits(Op.getOperand(0), Depth+1);
     const unsigned Index = Op.getConstantOperandVal(1);

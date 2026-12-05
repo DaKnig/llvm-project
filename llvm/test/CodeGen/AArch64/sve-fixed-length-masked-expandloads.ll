@@ -5708,32 +5708,29 @@ define void @masked_load_v8i64(ptr %ap, ptr %bp, ptr %c) #0 {
 ; CHECK-EXPAND-LABEL: masked_load_v8i64:
 ; CHECK-EXPAND:       // %bb.0:
 ; CHECK-EXPAND-NEXT:    ptrue p0.d, vl4
-; CHECK-EXPAND-NEXT:    adrp x8, .LCPI10_0
+; CHECK-EXPAND-NEXT:    mov x8, #4 // =0x4
+; CHECK-EXPAND-NEXT:    adrp x9, .LCPI10_0
+; CHECK-EXPAND-NEXT:    ldr q3, [x9, :lo12:.LCPI10_0]
 ; CHECK-EXPAND-NEXT:    ptrue p3.s
 ; CHECK-EXPAND-NEXT:    ld1d { z0.d }, p0/z, [x0]
 ; CHECK-EXPAND-NEXT:    ld1d { z1.d }, p0/z, [x1]
+; CHECK-EXPAND-NEXT:    ld1d { z2.d }, p0/z, [x1, x8, lsl #3]
 ; CHECK-EXPAND-NEXT:    cmpeq p1.d, p0/z, z0.d, z1.d
-; CHECK-EXPAND-NEXT:    ldr q1, [x8, :lo12:.LCPI10_0]
-; CHECK-EXPAND-NEXT:    mov x8, #4 // =0x4
-; CHECK-EXPAND-NEXT:    ld1d { z2.d }, p0/z, [x0, x8, lsl #3]
-; CHECK-EXPAND-NEXT:    ld1d { z3.d }, p0/z, [x1, x8, lsl #3]
+; CHECK-EXPAND-NEXT:    ld1d { z1.d }, p0/z, [x0, x8, lsl #3]
+; CHECK-EXPAND-NEXT:    cmpeq p2.d, p0/z, z1.d, z2.d
 ; CHECK-EXPAND-NEXT:    mov z0.d, p1/z, #-1 // =0xffffffffffffffff
-; CHECK-EXPAND-NEXT:    cmpeq p2.d, p0/z, z2.d, z3.d
-; CHECK-EXPAND-NEXT:    cntp x11, p1, p1.d
+; CHECK-EXPAND-NEXT:    cntp x10, p1, p1.d
 ; CHECK-EXPAND-NEXT:    uzp1 z0.s, z0.s, z0.s
-; CHECK-EXPAND-NEXT:    cntp x10, p2, p2.d
-; CHECK-EXPAND-NEXT:    whilelo p4.d, xzr, x11
-; CHECK-EXPAND-NEXT:    and v0.16b, v0.16b, v1.16b
+; CHECK-EXPAND-NEXT:    cntp x9, p2, p2.d
+; CHECK-EXPAND-NEXT:    whilelo p4.d, xzr, x10
+; CHECK-EXPAND-NEXT:    and v0.16b, v0.16b, v3.16b
 ; CHECK-EXPAND-NEXT:    ld1d { z1.d }, p4/z, [x0]
 ; CHECK-EXPAND-NEXT:    addv s0, v0.4s
 ; CHECK-EXPAND-NEXT:    expand z1.d, p1, z1.d
-; CHECK-EXPAND-NEXT:    fmov w9, s0
-; CHECK-EXPAND-NEXT:    and w9, w9, #0xf
-; CHECK-EXPAND-NEXT:    fmov s0, w9
 ; CHECK-EXPAND-NEXT:    cnt z0.s, p3/z, z0.s
-; CHECK-EXPAND-NEXT:    whilelo p3.d, xzr, x10
-; CHECK-EXPAND-NEXT:    fmov w9, s0
-; CHECK-EXPAND-NEXT:    ld1d { z0.d }, p3/z, [x0, x9, lsl #3]
+; CHECK-EXPAND-NEXT:    whilelo p3.d, xzr, x9
+; CHECK-EXPAND-NEXT:    fmov w11, s0
+; CHECK-EXPAND-NEXT:    ld1d { z0.d }, p3/z, [x0, x11, lsl #3]
 ; CHECK-EXPAND-NEXT:    expand z0.d, p2, z0.d
 ; CHECK-EXPAND-NEXT:    st1d { z0.d }, p0, [x2, x8, lsl #3]
 ; CHECK-EXPAND-NEXT:    st1d { z1.d }, p0, [x2]
@@ -5958,35 +5955,32 @@ define void @masked_load_passthru_v8i64(ptr %ap, ptr %bp, ptr %c) #0 {
 ; CHECK-EXPAND-LABEL: masked_load_passthru_v8i64:
 ; CHECK-EXPAND:       // %bb.0:
 ; CHECK-EXPAND-NEXT:    ptrue p0.d, vl4
-; CHECK-EXPAND-NEXT:    adrp x8, .LCPI11_0
-; CHECK-EXPAND-NEXT:    ldr q2, [x8, :lo12:.LCPI11_0]
 ; CHECK-EXPAND-NEXT:    mov x8, #4 // =0x4
+; CHECK-EXPAND-NEXT:    adrp x9, .LCPI11_0
+; CHECK-EXPAND-NEXT:    ldr q4, [x9, :lo12:.LCPI11_0]
 ; CHECK-EXPAND-NEXT:    ptrue p3.s
 ; CHECK-EXPAND-NEXT:    ld1d { z0.d }, p0/z, [x0]
 ; CHECK-EXPAND-NEXT:    ld1d { z1.d }, p0/z, [x1]
-; CHECK-EXPAND-NEXT:    ld1d { z3.d }, p0/z, [x0, x8, lsl #3]
+; CHECK-EXPAND-NEXT:    ld1d { z2.d }, p0/z, [x0, x8, lsl #3]
+; CHECK-EXPAND-NEXT:    ld1d { z3.d }, p0/z, [x1, x8, lsl #3]
 ; CHECK-EXPAND-NEXT:    cmpeq p1.d, p0/z, z0.d, z1.d
+; CHECK-EXPAND-NEXT:    cmpeq p2.d, p0/z, z2.d, z3.d
 ; CHECK-EXPAND-NEXT:    mov z0.d, p1/z, #-1 // =0xffffffffffffffff
-; CHECK-EXPAND-NEXT:    cntp x11, p1, p1.d
+; CHECK-EXPAND-NEXT:    cntp x10, p1, p1.d
+; CHECK-EXPAND-NEXT:    cntp x9, p2, p2.d
 ; CHECK-EXPAND-NEXT:    uzp1 z0.s, z0.s, z0.s
-; CHECK-EXPAND-NEXT:    whilelo p4.d, xzr, x11
-; CHECK-EXPAND-NEXT:    and v0.16b, v0.16b, v2.16b
-; CHECK-EXPAND-NEXT:    ld1d { z2.d }, p0/z, [x1, x8, lsl #3]
+; CHECK-EXPAND-NEXT:    whilelo p4.d, xzr, x10
+; CHECK-EXPAND-NEXT:    and v0.16b, v0.16b, v4.16b
+; CHECK-EXPAND-NEXT:    ld1d { z2.d }, p4/z, [x0]
 ; CHECK-EXPAND-NEXT:    addv s0, v0.4s
-; CHECK-EXPAND-NEXT:    cmpeq p2.d, p0/z, z3.d, z2.d
-; CHECK-EXPAND-NEXT:    ld1d { z3.d }, p4/z, [x0]
-; CHECK-EXPAND-NEXT:    fmov w9, s0
-; CHECK-EXPAND-NEXT:    expand z3.d, p1, z3.d
-; CHECK-EXPAND-NEXT:    cntp x10, p2, p2.d
-; CHECK-EXPAND-NEXT:    mov z1.d, p1/m, z3.d
-; CHECK-EXPAND-NEXT:    and w9, w9, #0xf
-; CHECK-EXPAND-NEXT:    fmov s0, w9
+; CHECK-EXPAND-NEXT:    expand z2.d, p1, z2.d
+; CHECK-EXPAND-NEXT:    mov z1.d, p1/m, z2.d
 ; CHECK-EXPAND-NEXT:    cnt z0.s, p3/z, z0.s
-; CHECK-EXPAND-NEXT:    whilelo p3.d, xzr, x10
-; CHECK-EXPAND-NEXT:    fmov w9, s0
-; CHECK-EXPAND-NEXT:    ld1d { z0.d }, p3/z, [x0, x9, lsl #3]
+; CHECK-EXPAND-NEXT:    whilelo p3.d, xzr, x9
+; CHECK-EXPAND-NEXT:    fmov w11, s0
+; CHECK-EXPAND-NEXT:    ld1d { z0.d }, p3/z, [x0, x11, lsl #3]
 ; CHECK-EXPAND-NEXT:    expand z0.d, p2, z0.d
-; CHECK-EXPAND-NEXT:    sel z0.d, p2, z0.d, z2.d
+; CHECK-EXPAND-NEXT:    sel z0.d, p2, z0.d, z3.d
 ; CHECK-EXPAND-NEXT:    st1d { z0.d }, p0, [x2, x8, lsl #3]
 ; CHECK-EXPAND-NEXT:    st1d { z1.d }, p0, [x2]
 ; CHECK-EXPAND-NEXT:    ret
@@ -6211,35 +6205,32 @@ define void @masked_load_passthru_v8f64(ptr %ap, ptr %bp, ptr %c) #0 {
 ; CHECK-EXPAND-LABEL: masked_load_passthru_v8f64:
 ; CHECK-EXPAND:       // %bb.0:
 ; CHECK-EXPAND-NEXT:    ptrue p0.d, vl4
-; CHECK-EXPAND-NEXT:    adrp x8, .LCPI12_0
-; CHECK-EXPAND-NEXT:    ldr q2, [x8, :lo12:.LCPI12_0]
 ; CHECK-EXPAND-NEXT:    mov x8, #4 // =0x4
+; CHECK-EXPAND-NEXT:    adrp x9, .LCPI12_0
+; CHECK-EXPAND-NEXT:    ldr q4, [x9, :lo12:.LCPI12_0]
 ; CHECK-EXPAND-NEXT:    ptrue p3.s
 ; CHECK-EXPAND-NEXT:    ld1d { z0.d }, p0/z, [x0]
 ; CHECK-EXPAND-NEXT:    ld1d { z1.d }, p0/z, [x1]
-; CHECK-EXPAND-NEXT:    ld1d { z3.d }, p0/z, [x0, x8, lsl #3]
+; CHECK-EXPAND-NEXT:    ld1d { z2.d }, p0/z, [x0, x8, lsl #3]
+; CHECK-EXPAND-NEXT:    ld1d { z3.d }, p0/z, [x1, x8, lsl #3]
 ; CHECK-EXPAND-NEXT:    fcmeq p1.d, p0/z, z0.d, z1.d
+; CHECK-EXPAND-NEXT:    fcmeq p2.d, p0/z, z2.d, z3.d
 ; CHECK-EXPAND-NEXT:    mov z0.d, p1/z, #-1 // =0xffffffffffffffff
-; CHECK-EXPAND-NEXT:    cntp x11, p1, p1.d
+; CHECK-EXPAND-NEXT:    cntp x10, p1, p1.d
+; CHECK-EXPAND-NEXT:    cntp x9, p2, p2.d
 ; CHECK-EXPAND-NEXT:    uzp1 z0.s, z0.s, z0.s
-; CHECK-EXPAND-NEXT:    whilelo p4.d, xzr, x11
-; CHECK-EXPAND-NEXT:    and v0.16b, v0.16b, v2.16b
-; CHECK-EXPAND-NEXT:    ld1d { z2.d }, p0/z, [x1, x8, lsl #3]
+; CHECK-EXPAND-NEXT:    whilelo p4.d, xzr, x10
+; CHECK-EXPAND-NEXT:    and v0.16b, v0.16b, v4.16b
+; CHECK-EXPAND-NEXT:    ld1d { z2.d }, p4/z, [x0]
 ; CHECK-EXPAND-NEXT:    addv s0, v0.4s
-; CHECK-EXPAND-NEXT:    fcmeq p2.d, p0/z, z3.d, z2.d
-; CHECK-EXPAND-NEXT:    ld1d { z3.d }, p4/z, [x0]
-; CHECK-EXPAND-NEXT:    fmov w9, s0
-; CHECK-EXPAND-NEXT:    expand z3.d, p1, z3.d
-; CHECK-EXPAND-NEXT:    cntp x10, p2, p2.d
-; CHECK-EXPAND-NEXT:    mov z1.d, p1/m, z3.d
-; CHECK-EXPAND-NEXT:    and w9, w9, #0xf
-; CHECK-EXPAND-NEXT:    fmov s0, w9
+; CHECK-EXPAND-NEXT:    expand z2.d, p1, z2.d
+; CHECK-EXPAND-NEXT:    mov z1.d, p1/m, z2.d
 ; CHECK-EXPAND-NEXT:    cnt z0.s, p3/z, z0.s
-; CHECK-EXPAND-NEXT:    whilelo p3.d, xzr, x10
-; CHECK-EXPAND-NEXT:    fmov w9, s0
-; CHECK-EXPAND-NEXT:    ld1d { z0.d }, p3/z, [x0, x9, lsl #3]
+; CHECK-EXPAND-NEXT:    whilelo p3.d, xzr, x9
+; CHECK-EXPAND-NEXT:    fmov w11, s0
+; CHECK-EXPAND-NEXT:    ld1d { z0.d }, p3/z, [x0, x11, lsl #3]
 ; CHECK-EXPAND-NEXT:    expand z0.d, p2, z0.d
-; CHECK-EXPAND-NEXT:    sel z0.d, p2, z0.d, z2.d
+; CHECK-EXPAND-NEXT:    sel z0.d, p2, z0.d, z3.d
 ; CHECK-EXPAND-NEXT:    st1d { z0.d }, p0, [x2, x8, lsl #3]
 ; CHECK-EXPAND-NEXT:    st1d { z1.d }, p0, [x2]
 ; CHECK-EXPAND-NEXT:    ret

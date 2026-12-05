@@ -588,21 +588,18 @@ define void @test_compressstore_v4i64(ptr %p, <4 x i64> %vec, <4 x i1> %mask) {
 ; CHECK-BASE-NEXT:    ushll2 v4.2d, v2.4s, #0
 ; CHECK-BASE-NEXT:    ushll v2.2d, v2.2s, #0
 ; CHECK-BASE-NEXT:    addp v3.2s, v3.2s, v3.2s
+; CHECK-BASE-NEXT:    shl v4.2d, v4.2d, #63
 ; CHECK-BASE-NEXT:    shl v2.2d, v2.2d, #63
-; CHECK-BASE-NEXT:    fmov w8, s3
-; CHECK-BASE-NEXT:    shl v3.2d, v4.2d, #63
+; CHECK-BASE-NEXT:    cnt z3.s, p0/m, z3.s
+; CHECK-BASE-NEXT:    cmpne p0.d, p1/z, z4.d, #0
 ; CHECK-BASE-NEXT:    cmpne p2.d, p1/z, z2.d, #0
-; CHECK-BASE-NEXT:    and w8, w8, #0x3
-; CHECK-BASE-NEXT:    fmov s4, w8
-; CHECK-BASE-NEXT:    cntp x9, p2, p2.d
-; CHECK-BASE-NEXT:    compact z0.d, p2, z0.d
-; CHECK-BASE-NEXT:    cnt z4.s, p0/m, z4.s
-; CHECK-BASE-NEXT:    cmpne p0.d, p1/z, z3.d, #0
-; CHECK-BASE-NEXT:    whilelo p1.d, xzr, x9
 ; CHECK-BASE-NEXT:    cntp x8, p0, p0.d
 ; CHECK-BASE-NEXT:    compact z1.d, p0, z1.d
-; CHECK-BASE-NEXT:    fmov w10, s4
+; CHECK-BASE-NEXT:    compact z0.d, p2, z0.d
+; CHECK-BASE-NEXT:    cntp x9, p2, p2.d
+; CHECK-BASE-NEXT:    fmov w10, s3
 ; CHECK-BASE-NEXT:    whilelo p0.d, xzr, x8
+; CHECK-BASE-NEXT:    whilelo p1.d, xzr, x9
 ; CHECK-BASE-NEXT:    st1d { z1.d }, p0, [x0, x10, lsl #3]
 ; CHECK-BASE-NEXT:    st1d { z0.d }, p1, [x0]
 ; CHECK-BASE-NEXT:    ret
@@ -629,33 +626,30 @@ define void @test_compressstore_v4i64(ptr %p, <4 x i64> %vec, <4 x i1> %mask) {
 ; CHECK-SME2p2-LABEL: test_compressstore_v4i64:
 ; CHECK-SME2p2:       // %bb.0:
 ; CHECK-SME2p2-NEXT:    ushll v2.4s, v2.4h, #0
-; CHECK-SME2p2-NEXT:    index z4.s, #1, #1
+; CHECK-SME2p2-NEXT:    index z5.s, #1, #1
 ; CHECK-SME2p2-NEXT:    ptrue p0.d, vl2
 ; CHECK-SME2p2-NEXT:    // kill: def $q1 killed $q1 def $z1
 ; CHECK-SME2p2-NEXT:    // kill: def $q0 killed $q0 def $z0
-; CHECK-SME2p2-NEXT:    shl v3.2s, v2.2s, #31
-; CHECK-SME2p2-NEXT:    ushll2 v5.2d, v2.4s, #0
+; CHECK-SME2p2-NEXT:    ushll2 v3.2d, v2.4s, #0
+; CHECK-SME2p2-NEXT:    shl v4.2s, v2.2s, #31
 ; CHECK-SME2p2-NEXT:    ushll v2.2d, v2.2s, #0
-; CHECK-SME2p2-NEXT:    cmlt v3.2s, v3.2s, #0
+; CHECK-SME2p2-NEXT:    shl v3.2d, v3.2d, #63
+; CHECK-SME2p2-NEXT:    cmlt v4.2s, v4.2s, #0
 ; CHECK-SME2p2-NEXT:    shl v2.2d, v2.2d, #63
-; CHECK-SME2p2-NEXT:    and v3.8b, v3.8b, v4.8b
-; CHECK-SME2p2-NEXT:    shl v4.2d, v5.2d, #63
+; CHECK-SME2p2-NEXT:    cmpne p1.d, p0/z, z3.d, #0
+; CHECK-SME2p2-NEXT:    and v3.8b, v4.8b, v5.8b
 ; CHECK-SME2p2-NEXT:    cmpne p2.d, p0/z, z2.d, #0
-; CHECK-SME2p2-NEXT:    addp v3.2s, v3.2s, v3.2s
-; CHECK-SME2p2-NEXT:    cmpne p1.d, p0/z, z4.d, #0
 ; CHECK-SME2p2-NEXT:    ptrue p0.s
-; CHECK-SME2p2-NEXT:    cntp x10, p2, p2.d
-; CHECK-SME2p2-NEXT:    compact z0.d, p2, z0.d
-; CHECK-SME2p2-NEXT:    fmov w8, s3
-; CHECK-SME2p2-NEXT:    cntp x9, p1, p1.d
+; CHECK-SME2p2-NEXT:    addp v2.2s, v3.2s, v3.2s
+; CHECK-SME2p2-NEXT:    cntp x8, p1, p1.d
 ; CHECK-SME2p2-NEXT:    compact z1.d, p1, z1.d
-; CHECK-SME2p2-NEXT:    whilelo p1.d, xzr, x10
-; CHECK-SME2p2-NEXT:    and w8, w8, #0x3
-; CHECK-SME2p2-NEXT:    fmov s2, w8
+; CHECK-SME2p2-NEXT:    compact z0.d, p2, z0.d
+; CHECK-SME2p2-NEXT:    cntp x9, p2, p2.d
 ; CHECK-SME2p2-NEXT:    cnt z2.s, p0/z, z2.s
-; CHECK-SME2p2-NEXT:    whilelo p0.d, xzr, x9
-; CHECK-SME2p2-NEXT:    fmov w8, s2
-; CHECK-SME2p2-NEXT:    st1d { z1.d }, p0, [x0, x8, lsl #3]
+; CHECK-SME2p2-NEXT:    fmov w10, s2
+; CHECK-SME2p2-NEXT:    whilelo p0.d, xzr, x8
+; CHECK-SME2p2-NEXT:    whilelo p1.d, xzr, x9
+; CHECK-SME2p2-NEXT:    st1d { z1.d }, p0, [x0, x10, lsl #3]
 ; CHECK-SME2p2-NEXT:    st1d { z0.d }, p1, [x0]
 ; CHECK-SME2p2-NEXT:    ret
 ;
